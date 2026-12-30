@@ -1,0 +1,231 @@
+.page {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding: 16px;
+  overflow: clip;
+  background: var(--color-background);
+}
+
+.contours {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: min(72vw, 82vh, 800px);
+  fill: none;
+  stroke: #2dd4bf;
+  stroke-width: 1;
+  opacity: 0.27;
+  mask-image: radial-gradient(ellipse at top left, #000 12%, transparent 83%);
+  pointer-events: none;
+}
+
+.contours:nth-of-type(2) {
+  inset: auto;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  rotate: 180deg;
+}
+
+.card {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 480px;
+  padding: 32px 44px 44px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.logo {
+  display: block;
+  inline-size: min(100%, 300px);
+  block-size: auto;
+  margin-inline: auto;
+  margin-block-end: 16px;
+  /* Center the artwork inside the original SVG's asymmetrical white frame. */
+  clip-path: inset(4% 6%);
+  translate: 6.5%;
+}
+
+.card h1,
+.subtitle,
+.status {
+  margin: 0;
+  text-align: center;
+}
+
+.card h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-block-start: 4px;
+  color: var(--color-muted);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-block-start: 32px;
+}
+
+.label {
+  display: block;
+  margin-block-end: 8px;
+  font-weight: 600;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline-start: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+  transition: border-color 160ms, box-shadow 160ms;
+}
+
+.control input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 50px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--color-navy);
+  background: transparent;
+}
+
+.control input[type="email"] {
+  margin-inline-start: 16px;
+}
+
+.control input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.control:focus-within {
+  border-color: var(--color-teal);
+  box-shadow: var(--focus-ring);
+}
+
+.control:has([aria-invalid="true"]) {
+  border-color: var(--color-error);
+}
+
+.error,
+.status {
+  font-size: 0.875rem;
+  color: var(--color-error);
+}
+
+.error {
+  margin: 6px 0 0;
+}
+
+.status:empty {
+  display: none;
+}
+
+.toggle,
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-control);
+}
+
+.toggle {
+  inline-size: 44px;
+  block-size: 44px;
+  margin-inline-end: 4px;
+  background: transparent;
+  transition: color 160ms;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  color: var(--color-teal);
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  cursor: pointer;
+}
+
+.remember input {
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 0;
+  accent-color: var(--color-teal);
+  cursor: inherit;
+}
+
+.submit {
+  gap: 8px;
+  min-block-size: 52px;
+  margin-block-start: 4px;
+  padding: 10px 20px;
+  color: var(--color-surface);
+  background: var(--color-teal);
+  font-size: 1.125rem;
+  font-weight: 700;
+  transition: background-color 180ms, transform 120ms;
+}
+
+.submit:enabled:hover {
+  background: var(--color-teal-hover);
+}
+
+.submit:enabled:active {
+  transform: scale(0.985);
+}
+
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin 900ms linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 520px), (max-height: 660px) {
+  .card {
+    padding: 22px clamp(20px, 6vw, 36px) 30px;
+  }
+
+  .logo {
+    inline-size: min(100%, 268px);
+    margin-block-end: 10px;
+  }
+
+  .card h1 {
+    font-size: 1.75rem;
+  }
+
+  .form {
+    margin-block-start: 24px;
+    gap: 16px;
+  }
+}

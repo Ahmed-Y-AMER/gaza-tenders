@@ -1,0 +1,18 @@
+{
+  "brand": "عطاءات غزة",
+  "login": {
+    "title": "تسجيل الدخول",
+    "subtitle": "سجّل دخولك لمتابعة عطاءاتك ومواعيدك",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "name@example.com",
+    "emailRequired": "أدخل بريدك الإلكتروني.",
+    "emailInvalid": "أدخل عنوان بريد إلكتروني صحيحًا.",
+    "password": "كلمة المرور",
+    "passwordRequired": "أدخل كلمة المرور.",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "rememberMe": "تذكرني",
+    "loading": "جارٍ تسجيل الدخول…",
+    "unavailable": "تسجيل الدخول غير متاح حاليًا."
+  }
+}
